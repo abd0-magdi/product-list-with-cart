@@ -1,9 +1,7 @@
-
 const productsContainer = document.getElementById('products');
 const cartContainer = document.getElementById('purchases');
 let allProducts = []; 
 let cart = []; 
-
 
 async function getProducts() {
     try {
@@ -35,26 +33,19 @@ async function getProducts() {
     }
 }
 
-
 productsContainer.addEventListener('click', (e) => {
-    
-
     const addBtn = e.target.closest('.Buy:not(.active-btn)'); 
     if (addBtn) {
         const index = addBtn.getAttribute('data-index');
         const product = allProducts[index];
         
-
         cart.push({ ...product, quantity: 1, index: index });
 
-      
         addBtn.classList.add('active-btn');
         addBtn.innerHTML = `
             <div class="control-icon decrement" data-index="${index}">-</div>
             <span class="quantity-text">1</span>
-            <div class="control-icon increment" data-index="${index}">
-                +
-            </div>
+            <div class="control-icon increment" data-index="${index}">+</div>
         `;
         const img = addBtn.previousElementSibling;
         if(img) img.classList.add('active-image');
@@ -63,7 +54,6 @@ productsContainer.addEventListener('click', (e) => {
         return;
     }
 
-  
     const incBtn = e.target.closest('.increment');
     if (incBtn) {
         e.stopPropagation(); 
@@ -72,27 +62,24 @@ productsContainer.addEventListener('click', (e) => {
         
         if (cartItem) {
             cartItem.quantity++;
-            incBtn.parentElement.querySelector('.quantity-text').textContent = cartItem.quantity; // نحدث الرقم في الزرار
+            incBtn.parentElement.querySelector('.quantity-text').textContent = cartItem.quantity;
             renderCart();
         }
         return;
     }
 
-
     const decBtn = e.target.closest('.decrement');
     if (decBtn) {
         e.stopPropagation();
         const index = decBtn.getAttribute('data-index');
-        const cartIndex = cart.findIndex(item => item.index == index); // مكانه فين في مصفوفة السلة
+        const cartIndex = cart.findIndex(item => item.index == index);
         
         if (cartIndex > -1) {
             cart[cartIndex].quantity--; 
             
-         
             if (cart[cartIndex].quantity === 0) {
                 cart.splice(cartIndex, 1);
                 
-               
                 const mainBtn = decBtn.closest('.Buy');
                 mainBtn.classList.remove('active-btn');
                 mainBtn.innerHTML = `
@@ -102,7 +89,6 @@ productsContainer.addEventListener('click', (e) => {
                 const img = mainBtn.previousElementSibling;
                 if(img) img.classList.remove('active-image');
             } else {
-              
                 decBtn.parentElement.querySelector('.quantity-text').textContent = cart[cartIndex].quantity;
             }
             renderCart();
@@ -111,7 +97,6 @@ productsContainer.addEventListener('click', (e) => {
 });
 
 function renderCart() {
-    
     const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
     const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
@@ -125,7 +110,6 @@ function renderCart() {
         `;
         return;
     }
-
 
     let cartHTML = `<h2 style="color: var(--hover-color); margin-bottom: 20px;">Your Cart (${totalItems})</h2>`;
     cartHTML += `<div style="display: flex; flex-direction: column; gap: 15px;">`;
@@ -165,10 +149,7 @@ function renderCart() {
     cartContainer.innerHTML = cartHTML;
 }
 
-
 cartContainer.addEventListener('click', (e) => {
-    
-
     const removeBtn = e.target.closest('.remove-item');
     if (removeBtn) {
         const cartIdx = removeBtn.getAttribute('data-cart-index');
@@ -177,7 +158,6 @@ cartContainer.addEventListener('click', (e) => {
         cart.splice(cartIdx, 1); 
         renderCart(); 
 
-  
         const productBtn = document.querySelector(`.Buy[data-index="${productIdx}"]`);
         if (productBtn) {
             productBtn.classList.remove('active-btn');
@@ -190,17 +170,13 @@ cartContainer.addEventListener('click', (e) => {
         }
     }
 
-
     if (e.target.id === 'confirmOrderBtn') {
         showConfirmationModal();
     }
 });
 
-
 function showConfirmationModal() {
     const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-    
-   
     const modal = document.createElement('div');
     modal.style.cssText = `
         position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -213,7 +189,6 @@ function showConfirmationModal() {
             <img src="./assets/images/icon-order-confirmed.svg" alt="Success" style="margin-bottom: 20px;">
             <h2 style="font-size: 2rem; color: #260f08; margin-bottom: 10px;">Order Confirmed</h2>
             <p style="color: #87635a; margin-bottom: 25px;">We hope you enjoy your food!</p>
-            
             <div style="background: var(--main-color); padding: 20px; border-radius: 10px; margin-bottom: 25px;">
     `;
 
@@ -241,7 +216,6 @@ function showConfirmationModal() {
                     <span style="font-size: 1.5rem; font-weight: 700; color: #260f08;">$${totalPrice.toFixed(2)}</span>
                 </div>
             </div>
-            
             <button id="startNewOrderBtn" style="width: 100%; padding: 15px; background-color: var(--hover-color); color: white; border: none; border-radius: 30px; font-weight: 600; font-size: 1rem; cursor: pointer;">
                 Start New Order
             </button>
@@ -251,7 +225,6 @@ function showConfirmationModal() {
     modal.innerHTML = modalContent;
     document.body.appendChild(modal);
 
-   
     document.getElementById('startNewOrderBtn').addEventListener('click', () => {
         cart = [];
         document.body.removeChild(modal); 
@@ -259,4 +232,6 @@ function showConfirmationModal() {
     });
 }
 
-getProducts();
+document.addEventListener('DOMContentLoaded', () => {
+    getProducts();
+});
