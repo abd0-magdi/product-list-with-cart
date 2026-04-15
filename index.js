@@ -7,7 +7,7 @@ let cart = [];
 
 async function getProducts() {
     try {
-        const response = await fetch('./data.json'); 
+        const response = await fetch('data.json'); 
         allProducts = await response.json();
         
         let productsHTML = '';

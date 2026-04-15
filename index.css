@@ -17,7 +17,7 @@ body {
 /* الخط العادي (Regular) */
 @font-face {
     font-family: 'Red Hat Text';
-    src: url('./product-list-with-cart-main/assets/fonts/RedHatText-VariableFont_wght.ttf') format('truetype');
+    src: url('./assets/fonts/RedHatText-VariableFont_wght.ttf') format('truetype');
     font-weight: 400;
     font-style: normal;
 }
@@ -25,7 +25,7 @@ body {
 /* الخط شبه العريض (SemiBold) */
 @font-face {
     font-family: 'Red Hat Text';
-    src: url('./product-list-with-cart-main/assets/fonts/RedHatText-VariableFont_wght.ttf') format('truetype');
+    src: url('./assets/fonts/RedHatText-VariableFont_wght.ttf') format('truetype');
     font-weight: 600;
     font-style: normal;
 }
@@ -33,7 +33,7 @@ body {
 /* الخط العريض (Bold) */
 @font-face {
     font-family: 'Red Hat Text';
-    src: url('./product-list-with-cart-main/assets/fonts/RedHatText-VariableFont_wght.ttf') format('truetype');
+    src: url('./assets/fonts/RedHatText-VariableFont_wght.ttf') format('truetype');
     font-weight: 700;
     font-style: normal;
 }
