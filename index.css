@@ -1,0 +1,185 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--main-color);
+    font-family: 'Red Hat Text', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+/* ================================= */
+/* استدعاء خطوط المشروع */
+/* ================================= */
+
+/* الخط العادي (Regular) */
+@font-face {
+    font-family: 'Red Hat Text';
+    src: url('./product-list-with-cart-main/assets/fonts/RedHatText-VariableFont_wght.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* الخط شبه العريض (SemiBold) */
+@font-face {
+    font-family: 'Red Hat Text';
+    src: url('./product-list-with-cart-main/assets/fonts/RedHatText-VariableFont_wght.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+}
+
+/* الخط العريض (Bold) */
+@font-face {
+    font-family: 'Red Hat Text';
+    src: url('./product-list-with-cart-main/assets/fonts/RedHatText-VariableFont_wght.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+/*variables of const colors*/
+:root {
+    --main-color: hsl(13, 31%, 94%);
+    --hover-color: hsl(14, 86%, 42%);
+}
+
+/****************************/
+
+#Container {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 30px;
+    /* ضفت مسافة بين المنتجات والسلة */
+    margin: 20px auto;
+    padding: 50px;
+    max-width: 1400px;
+    /* عشان التصميم ميفردش أوي في الشاشات الكبيرة */
+}
+
+/*for the purchases section*/
+#purchases {
+    background-color: white;
+    /* لون أبيض بدل البنفسجي عشان تبان سلة حقيقية */
+    border-radius: 10px;
+    padding: 20px;
+    min-height: 50px;
+    height: fit-content;
+    /* عشان السلة تطول مع المحتوى بتاعها بس */
+}
+
+/***************************/
+
+/*for the title of products section*/
+#containerOfProducts h2 {
+    margin: 0 0 30px 0;
+    font-size: 2.5rem;
+}
+
+/**********************************/
+
+/***************Container_Of_Products******************/
+#products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+}
+
+.BoxOfProduct {
+    display: flex;
+    flex-direction: column;
+    row-gap: 5px;
+}
+
+/* الصورالتعديل الأهم: الحاوية بتاعت ة */
+.BoxOfProduct .image {
+    position: relative;
+    /* ضروري عشان الزرار يتحرك جواها براحته */
+    margin-bottom: 35px;
+    /* مسافة تحت عشان الزرار اللي هينزل */
+}
+
+.BoxOfProduct .image img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* زرار Add to Cart */
+.BoxOfProduct .Buy {
+    position: absolute;
+    bottom: -20px;
+    /* بننزل الزرار تحت حافة الصورة */
+    left: 50%;
+    /* بنحركه للنص */
+    transform: translateX(-50%);
+    /* بنضبط التوسيط بالظبط */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    column-gap: 10px;
+    padding: 10px 20px;
+    background-color: white;
+    border: 1px solid #a8a8a8;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    min-width: 160px;
+    transition: 0.3s;
+}
+
+.BoxOfProduct .Buy:hover {
+    border-color: var(--hover-color);
+    color: var(--hover-color);
+}
+/* الإطار اللي بيظهر على الصورة لما نختار المنتج */
+.active-image {
+    border: 3px solid var(--hover-color);
+}
+
+/* شكل الزرار لما يتحول لبرتقالي وفيه + و - */
+.Buy.active-btn {
+    background-color: var(--hover-color);
+    color: white;
+    border: none;
+    justify-content: space-between;
+    /* عشان يوزع الـ + والـ - يمين وشمال */
+    padding: 10px 15px;
+}
+
+/* تنسيق زراير الـ + والـ - الصغيرين جوا الزرار الكبير */
+.control-icon {
+    width: 20px;
+    height: 20px;
+    border: 1px solid white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    background: transparent;
+    color: white;
+}
+
+.control-icon:hover {
+    background-color: white;
+    color: var(--hover-color);
+}
+
+/**********paragraph***********/
+.category{
+    font: 600 1.1rem 'Red Hat Text', sans-serif;
+    color:gray;
+}
+
+.product-name{
+    font: 600 1.1rem 'Red Hat Text', sans-serif;
+}
+
+
+.price{
+    font: 600 1.1rem 'Red Hat Text', sans-serif;
+        color: var(--hover-color)
+}
+
+/**********************************/
